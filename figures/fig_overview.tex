@@ -2,62 +2,99 @@
 \usepackage{amsmath}
 \usepackage{txfonts}
 \usepackage{times}
+\usepackage{graphicx}
 \usetikzlibrary{arrows.meta,positioning,calc}
-\definecolor{bfill}{RGB}{232,240,250}\definecolor{bdraw}{RGB}{40,90,150}\definecolor{btxt}{RGB}{25,70,125}
-\definecolor{ofill}{RGB}{252,238,224}\definecolor{odraw}{RGB}{190,95,20}\definecolor{otxt}{RGB}{160,75,10}
-\definecolor{gfill}{RGB}{240,240,240}\definecolor{gdraw}{RGB}{110,110,110}
-\newcommand{\ttl}{\fontsize{8}{9.5}\selectfont\bfseries}
-\newcommand{\bdy}{\fontsize{7}{8.5}\selectfont}
+\definecolor{bfill}{RGB}{234,241,250}\definecolor{bdraw}{RGB}{40,90,150}
+\definecolor{ofill}{RGB}{252,240,228}\definecolor{odraw}{RGB}{190,95,20}
+\definecolor{gfill}{RGB}{244,244,244}\definecolor{gdraw}{RGB}{120,120,120}
+\definecolor{ink}{RGB}{35,35,35}
+\newcommand{\ttl}{\fontsize{9.5}{11}\selectfont\bfseries}
+\newcommand{\bdy}{\fontsize{8.5}{10}\selectfont}
+\newcommand{\lbl}{\fontsize{8}{9.5}\selectfont}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
 \tikzset{
- box/.style={draw,rounded corners=2pt,line width=0.6pt,align=center,inner sep=2pt,font=\bdy},
- bbox/.style={box,fill=bfill,draw=bdraw},
- obox/.style={box,fill=ofill,draw=odraw},
- af/.style={-{Stealth[length=3.6pt,width=3.2pt]},line width=0.7pt},
- lab/.style={font=\bdy\itshape,inner sep=1pt},
+ card/.style={draw,rounded corners=2pt,line width=0.6pt},
+ af/.style={-{Stealth[length=4.2pt,width=3.6pt]},line width=0.8pt},
+ dot/.style={circle,fill=#1,inner sep=0pt,minimum size=2.6pt},
+ body/.style={font=\bdy,text=ink,align=left,anchor=north west,inner sep=0pt},
+ title/.style={font=\ttl,text=black,anchor=west,inner sep=0pt},
+ lab/.style={font=\lbl,inner sep=1.2pt},
 }
+% \card{name}{x left}{y bottom}{width}{height}{fill}{draw}
+\newcommand{\card}[7]{\node[card,fill=#6,draw=#7,minimum width=#4cm,minimum height=#5cm,anchor=south west,inner sep=0pt] (#1) at (#2,#3) {};}
 \begin{document}
 \begin{tikzpicture}
-\def\W{16.06}\def\H{5.03}
+\def\W{17.30}\def\H{5.20}
 \useasboundingbox (0,0) rectangle (\W,\H);
-\def\xa{0.01}\def\wa{3.35}
-\def\xb{4.10}\def\wb{3.60}
-\def\xc{8.30}\def\wc{3.85}
-\def\xd{12.75}
-\def\ya{4.27}\def\yb{2.51}\def\yc{0.75}\def\hh{1.48}
-\node[box,fill=gfill,draw=gdraw,minimum width=\wa cm,minimum height=1.70cm,anchor=west] (sys) at (\xa,\yb)
- {{\ttl\color{black!75}Offloading system}\\[2pt]$N$ edge nodes, $K$ classes\\limits $L_c$, queues $q_i\le 8$\\background, cloud $\pi_c$};
-\node[bbox,minimum width=\wb cm,minimum height=\hh cm,anchor=west] (mod) at (\xb,\ya)
- {{\ttl\color{btxt}Exact model}\\[2pt]state $(q_1,\dots,q_N,c,\tau)$\\sparse transitions,\\DP solver};
-\node[obox,minimum width=\wb cm,minimum height=\hh cm,anchor=west] (rl) at (\xb,\yc)
- {{\ttl\color{otxt}Deep RL training}\\[2pt]PPO, DQN, A2C, 10 seeds\\weighted and flat reward\\(PPO also corrected)};
-\node[bbox,minimum width=\wc cm,minimum height=\hh cm,anchor=west] (ref) at (\xc,\ya)
- {{\ttl\color{btxt}Exact references}\\[2pt]optimum $J^*$, Pareto frontier\\DP policy of each reward};
-\node[bbox,minimum width=\wc cm,minimum height=\hh cm,anchor=west] (rul) at (\xc,\yb)
- {{\ttl\color{btxt}Rules}\\[2pt]JSQ, SLA rule,\\reservation, node sets\\tuned on the exact model};
-\node[obox,minimum width=\wc cm,minimum height=\hh cm,anchor=west] (tab) at (\xc,\yc)
- {{\ttl\color{otxt}Policy table}\\[2pt]greedy action of the network\\in every state, queried once};
-\pgfmathsetmacro{\evw}{\W-\xd-0.02}
-\pgfmathsetmacro{\evh}{\ya-\yc+\hh}
-\node[box,fill=white,draw=black,line width=0.8pt,minimum width=\evw cm,minimum height=\evh cm,anchor=west] (ev) at (\xd,\yb) {};
-\node[font=\ttl,anchor=north] (evt) at ($(ev.north)+(0,-0.12)$) {Exact evaluation};
-\def\sepy{1.95}
-\node[font=\bdy,align=center] at (ev.center|-0,{(\sepy+4.62)/2}) {forward pass of the\\state distribution\\[4pt]$v_c$, latency, edge use, $J$\\[4pt]no test-set noise};
-\draw[black!45,line width=0.4pt,dash pattern=on 1.2pt off 1.2pt] ($(ev.west|-0,\sepy)+(0.22,0)$) -- ($(ev.east|-0,\sepy)+(-0.22,0)$);
-\node[font=\bdy,align=center] at (ev.center|-0,{(\sepy+0.01)/2}) {gap to $J^*$, sign tests,\\Mann-Whitney,\\$A_{12}$, Holm};
-\def\tx{3.70}
-\draw[af,bdraw] ($(sys.east)+(0,0.42)$) -| (\tx,\ya) -- (mod.west);
-\draw[af,odraw] ($(sys.east)+(0,-0.42)$) -| (\tx,\yc) -- (rl.west);
-\node[lab,text=btxt,anchor=east] at (\tx-0.06,3.80) {model};
-\node[lab,text=otxt,anchor=east] at (\tx-0.06,1.25) {simulator};
+
+% ---------- cards ----------
+\card{sys}{0.01}{1.68}{3.85}{2.04}{gfill}{gdraw}
+\card{mod}{5.08}{2.92}{3.70}{1.62}{bfill}{bdraw}
+\card{ref}{9.28}{2.92}{3.70}{1.62}{bfill}{bdraw}
+\card{rl}{5.08}{0.86}{3.70}{1.62}{ofill}{odraw}
+\card{tab}{9.28}{0.86}{3.70}{1.62}{ofill}{odraw}
+\card{ev}{13.48}{0.86}{3.81}{3.68}{white}{black}
+
+% ---------- icons: Material Symbols by Google, Apache License 2.0 (icons/), 0.62 cm ----------
+\node[inner sep=0pt,anchor=center] at ($(sys.north west)+(0.47,-0.45)$) {\includegraphics[width=0.62cm]{icons/dns.pdf}};
+\node[inner sep=0pt,anchor=center] at ($(mod.north west)+(0.47,-0.45)$) {\includegraphics[width=0.62cm]{icons/account_tree.pdf}};
+\node[inner sep=0pt,anchor=center] at ($(ref.north west)+(0.47,-0.45)$) {\includegraphics[width=0.62cm]{icons/target.pdf}};
+\node[inner sep=0pt,anchor=center] at ($(rl.north west)+(0.47,-0.45)$) {\includegraphics[width=0.62cm]{icons/smart_toy.pdf}};
+\node[inner sep=0pt,anchor=center] at ($(tab.north west)+(0.47,-0.45)$) {\includegraphics[width=0.62cm]{icons/table.pdf}};
+\node[inner sep=0pt,anchor=center] at ($(ev.north west)+(0.47,-0.45)$) {\includegraphics[width=0.62cm]{icons/fact_check.pdf}};
+
+% ---------- text ----------
+\node[title] at ($(sys.north west)+(0.90,-0.45)$) {Edge-cloud system};
+\node[body,text width=3.52cm] at ($(sys.north west)+(0.17,-0.95)$)
+ {$N$ edge nodes with queues, a cloud, and $K$ task classes, each with a latency limit};
+
+\node[title] at ($(mod.north west)+(0.90,-0.45)$) {Exact model};
+\node[body,text width=3.40cm] at ($(mod.north west)+(0.17,-0.90)$)
+ {Every state and transition probability of the system};
+
+\node[title] at ($(ref.north west)+(0.90,-0.45)$) {Exact references};
+\node[body,text width=3.40cm] at ($(ref.north west)+(0.17,-0.90)$)
+ {Optimum $J^{*}$, DP policy of each reward, tuned rules};
+
+\node[title] at ($(rl.north west)+(0.90,-0.45)$) {Deep RL agents};
+\node[body,text width=3.40cm] at ($(rl.north west)+(0.17,-0.90)$)
+ {PPO, DQN and A2C learn from simulated rewards};
+
+\node[title] at ($(tab.north west)+(0.90,-0.45)$) {Policy table};
+\node[body,text width=3.40cm] at ($(tab.north west)+(0.17,-0.90)$)
+ {Greedy action of the\\network in every state};
+
+\node[title] at ($(ev.north west)+(0.90,-0.45)$) {Exact evaluation};
+\node[body,text width=3.47cm] at ($(ev.north west)+(0.17,-0.90)$)
+ {Scores every policy with one forward pass, without test noise};
+\node[card,fill=white,draw=gdraw,minimum width=3.47cm,minimum height=0.52cm,inner sep=0pt,font=\bdy,text=ink,anchor=south]
+ (o1) at ($(ev.south)+(0,0.82)$) {Gap to the optimum $J^{*}$};
+\node[card,fill=white,draw=gdraw,minimum width=3.47cm,minimum height=0.52cm,inner sep=0pt,font=\bdy,text=ink,anchor=south]
+ (o2) at ($(ev.south)+(0,0.18)$) {Split of the gap by decision};
+
+% ---------- arrows ----------
+\coordinate (j) at (4.80,2.70);
+\draw[line width=0.8pt,black] (sys.east|-j) -- (j);
+\draw[af,bdraw] (j) |- (mod.west);
+\draw[af,odraw] (j) |- (rl.west);
+\node[dot=black] at (j) {};
+\node[lab,text=bdraw,anchor=east] at (4.98,3.99) {model};
+\node[lab,text=odraw,anchor=east] at (4.98,1.40) {rewards};
+
 \draw[af,bdraw] (mod.east) -- (ref.west);
-\draw[af,bdraw] (mod.south) |- (rul.west) node[lab,text=btxt,pos=0.75,above] {tune};
 \draw[af,odraw] (rl.east) -- (tab.west);
-\draw[af,bdraw] (ref.east) -- (ref.east-|ev.west);
-\draw[af,bdraw] (rul.east) -- (rul.east-|ev.west);
-\draw[af,odraw] (tab.east) -- (tab.east-|ev.west);
-\node[rounded corners=1pt,draw=bdraw,fill=bfill,line width=0.6pt,minimum width=0.38cm,minimum height=0.2cm,anchor=west] (l1) at (0.02,0.47) {};
-\node[font=\bdy,anchor=west] at ($(l1.east)+(0.06,0)$) {uses the exact model};
-\node[rounded corners=1pt,draw=odraw,fill=ofill,line width=0.6pt,minimum width=0.38cm,minimum height=0.2cm,anchor=west] (l2) at (0.02,0.15) {};
-\node[font=\bdy,anchor=west] at ($(l2.east)+(0.06,0)$) {learns from rewards only};
+\draw[af,black] (ref.east) -- (ref.east-|ev.west);
+\draw[af,black] (tab.east) -- (tab.east-|ev.west);
+
+% the same exact model scores every policy
+\coordinate (top) at (0,4.86);
+\draw[af,bdraw] ($(mod.north)$) |- ($(ev.north|-top)$) -- (ev.north);
+\node[lab,text=bdraw,anchor=south] at ($(ref.north|-top)+(0,0.01)$) {the same model scores every policy};
+
+% ---------- legend ----------
+\def\ly{0.30}
+\draw[af,bdraw] (2.55,\ly) -- (3.35,\ly); \node[lab,text=ink,anchor=west] at (3.45,\ly) {Uses the exact model};
+\draw[af,odraw] (7.20,\ly) -- (8.00,\ly); \node[lab,text=ink,anchor=west] at (8.10,\ly) {Learns from rewards only};
+\draw[af,black] (12.20,\ly) -- (13.00,\ly); \node[lab,text=ink,anchor=west] at (13.10,\ly) {Policies to be scored};
 \end{tikzpicture}
 \end{document}
