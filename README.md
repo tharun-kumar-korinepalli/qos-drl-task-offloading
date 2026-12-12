@@ -42,6 +42,8 @@ python scripts/dp_scaling.py
 python scripts/analyze.py
 python scripts/analyze_revision.py
 python scripts/nominal_dp_under_shifts.py
+python scripts/gap_diagnosis.py
+python scripts/diagnosis_report.py
 python scripts/report.py
 python scripts/figures.py
 ```
@@ -84,6 +86,26 @@ python scripts/analyze_revision.py
 ```
 
 `analyze_revision.py` writes `results/summary/revision.json` and prints every value that the paper reports for these experiments. `nominal_dp_under_shifts.py` scores the DP policy of the nominal system, unchanged, in the five changed systems and writes `results/summary/nominal_dp_under_shifts.json`. `runtimes.py` writes `results/summary/runtimes.json` with the CPU model, the DP solve and evaluation time, and the time to train one PPO agent per system. New run records also store `learn_seconds_without_curve`, the training time without the exact scoring of the learning curve.
+
+## Gap diagnosis
+
+Four checks look for the cause of the gap between PPO and the optimum.
+
+| Script | What it does | Runs | Approx. cost |
+|---|---|---|---|
+| `gap_diagnosis.py` | Splits the gap of every stored PPO policy table exactly by decision | none | 15 seconds |
+| `clone_study.py` | Trains the policy network to copy the optimum, then continues with PPO, Hetero3-3C seeds 0 to 9 and Large4-3C seeds 0 to 4, and Hetero3-3C seeds 0 to 4 with a longer value warm-up | 20 | 2 core-hours |
+| `mask_study.py` | Masked PPO with the corrected reward, edge nodes that miss the limit are removed, seeds 0 to 9, three larger systems | 30 | 2 core-hours |
+| `diagnosis_report.py` | Collects the clone and mask runs with their statistics | none | seconds |
+
+```
+python scripts/clone_study.py 0/2 & python scripts/clone_study.py 1/2 & wait
+python scripts/mask_study.py 0/2 & python scripts/mask_study.py 1/2 & wait
+python scripts/gap_diagnosis.py
+python scripts/diagnosis_report.py
+```
+
+The runs are stored in `results/clone` and `results/mask`, and the two scripts without runs write `results/summary/gap_diagnosis.json` and `results/summary/diagnosis_report.json`.
 
 ## Systems
 

@@ -1,0 +1,29 @@
+{
+ "system": "hetero3",
+ "reward": "corrected",
+ "seed": 1,
+ "optimum": 0.0898794498792536,
+ "exact": {
+  "miss": [
+   0.014963196631501825,
+   0.048429950543695366
+  ],
+  "latency": [
+   39.00564846485317,
+   48.782168489815504
+  ],
+  "overall": 0.031696573587598594,
+  "cost": 0.12324593370120449,
+  "edge": 0.9440884511405536
+ },
+ "timesteps_done": 100352,
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.4.4",
+  "gymnasium": "1.3.0",
+  "stable_baselines3": "2.9.0",
+  "torch": "2.14.0+cu130",
+  "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39"
+ },
+ "wall_seconds": 99.16005444526672
+}
