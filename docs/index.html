@@ -98,6 +98,16 @@
 
 <section class="section">
   <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Method</h2>
+    <figure class="figure-block">
+      <img src="fig_overview.png" alt="Evaluation method: the exact model gives the optimum and the tuned rules, deep RL agents become policy tables, and one exact evaluation scores every policy">
+      <figcaption>Evaluation method. Blue cards use the exact model, orange cards learn from rewards only. Each trained network is turned into a table of its greedy action in every state. The exact evaluation scores this table, the rules and the DP policies with the same forward pass, so the scores have no test noise.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Results</h2>
 
     <h3 class="title is-4">The reward decides which tasks are protected</h3>
