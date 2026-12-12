@@ -20,14 +20,12 @@
  title/.style={font=\ttl,text=black,anchor=west,inner sep=0pt},
  lab/.style={font=\lbl,inner sep=1.2pt},
 }
-% \card{name}{x left}{y bottom}{width}{height}{fill}{draw}
 \newcommand{\card}[7]{\node[card,fill=#6,draw=#7,minimum width=#4cm,minimum height=#5cm,anchor=south west,inner sep=0pt] (#1) at (#2,#3) {};}
 \begin{document}
 \begin{tikzpicture}
 \def\W{17.30}\def\H{5.20}
 \useasboundingbox (0,0) rectangle (\W,\H);
 
-% ---------- cards ----------
 \card{sys}{0.01}{1.68}{3.85}{2.04}{gfill}{gdraw}
 \card{mod}{5.08}{2.92}{3.70}{1.62}{bfill}{bdraw}
 \card{ref}{9.28}{2.92}{3.70}{1.62}{bfill}{bdraw}
@@ -35,7 +33,6 @@
 \card{tab}{9.28}{0.86}{3.70}{1.62}{ofill}{odraw}
 \card{ev}{13.48}{0.86}{3.81}{3.68}{white}{black}
 
-% ---------- icons: Material Symbols by Google, Apache License 2.0 (icons/), 0.62 cm ----------
 \node[inner sep=0pt,anchor=center] at ($(sys.north west)+(0.47,-0.45)$) {\includegraphics[width=0.62cm]{icons/dns.pdf}};
 \node[inner sep=0pt,anchor=center] at ($(mod.north west)+(0.47,-0.45)$) {\includegraphics[width=0.62cm]{icons/account_tree.pdf}};
 \node[inner sep=0pt,anchor=center] at ($(ref.north west)+(0.47,-0.45)$) {\includegraphics[width=0.62cm]{icons/target.pdf}};
@@ -43,7 +40,6 @@
 \node[inner sep=0pt,anchor=center] at ($(tab.north west)+(0.47,-0.45)$) {\includegraphics[width=0.62cm]{icons/table.pdf}};
 \node[inner sep=0pt,anchor=center] at ($(ev.north west)+(0.47,-0.45)$) {\includegraphics[width=0.62cm]{icons/fact_check.pdf}};
 
-% ---------- text ----------
 \node[title] at ($(sys.north west)+(0.90,-0.45)$) {Edge-cloud system};
 \node[body,text width=3.52cm] at ($(sys.north west)+(0.17,-0.95)$)
  {$N$ edge nodes with queues, a cloud, and $K$ task classes, each with a latency limit};
@@ -72,7 +68,6 @@
 \node[card,fill=white,draw=gdraw,minimum width=3.47cm,minimum height=0.52cm,inner sep=0pt,font=\bdy,text=ink,anchor=south]
  (o2) at ($(ev.south)+(0,0.18)$) {Split of the gap by decision};
 
-% ---------- arrows ----------
 \coordinate (j) at (4.80,2.70);
 \draw[line width=0.8pt,black] (sys.east|-j) -- (j);
 \draw[af,bdraw] (j) |- (mod.west);
@@ -86,12 +81,10 @@
 \draw[af,black] (ref.east) -- (ref.east-|ev.west);
 \draw[af,black] (tab.east) -- (tab.east-|ev.west);
 
-% the same exact model scores every policy
 \coordinate (top) at (0,4.86);
 \draw[af,bdraw] ($(mod.north)$) |- ($(ev.north|-top)$) -- (ev.north);
 \node[lab,text=bdraw,anchor=south] at ($(ref.north|-top)+(0,0.01)$) {the same model scores every policy};
 
-% ---------- legend ----------
 \def\ly{0.30}
 \draw[af,bdraw] (2.55,\ly) -- (3.35,\ly); \node[lab,text=ink,anchor=west] at (3.45,\ly) {Uses the exact model};
 \draw[af,odraw] (7.20,\ly) -- (8.00,\ly); \node[lab,text=ink,anchor=west] at (8.10,\ly) {Learns from rewards only};
