@@ -1,6 +1,6 @@
 # Class-Weighted Rewards for SLA-Differentiated Task Offloading
 
-[Project page](https://tharun-kumar-korinepalli.github.io/qos-drl-task-offloading/) | [Paper (arXiv:2611.10638)](https://arxiv.org/abs/2611.10638)
+[Project page](https://tharun-kumar-korinepalli.github.io/qos-drl-task-offloading/)
 
 IoT tasks of different classes are placed on edge nodes or the cloud. PPO, DQN and A2C agents learn the placement with a class-weighted, a corrected or a class-blind reward. The systems are small enough to solve exactly with dynamic programming, so every agent and every rule is scored against the optimal policy.
 
@@ -124,9 +124,3 @@ The runs are stored in `results/clone` and `results/mask`, and the two scripts w
 | Cloud meets limit with probability | 0, 0 | 0, 0.5 | 0, 0.2, 0.6 | 0, 0.2, 0.6 |
 
 Each step one task arrives. The agent sees the queue lengths, the class of the task and the share of the episode left, and places the task on an edge node or the cloud. Edge latency is the processing time plus the wait per queued task times the queue length. The reward is +1 for a met limit, minus the class penalty for a miss, and minus 0.1 for a cloud placement. The SLA cost is the expected operator weight of a missed task.
-
-## Authors
-
-1. Tharun Kumar Korine Palli
-2. Shilpa Golla
-3. Urmila Bandaru
