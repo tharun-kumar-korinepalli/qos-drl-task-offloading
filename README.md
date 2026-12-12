@@ -1,5 +1,7 @@
 # Class-Weighted Rewards for SLA-Differentiated Task Offloading
 
+[Project page](https://tharun-kumar-korinepalli.github.io/qos-drl-task-offloading/) | [Paper (arXiv:2611.10638)](https://arxiv.org/abs/2611.10638)
+
 IoT tasks of different classes are placed on edge nodes or the cloud. PPO, DQN and A2C agents learn the placement with a class-weighted, a corrected or a class-blind reward. The systems are small enough to solve exactly with dynamic programming, so every agent and every rule is scored against the optimal policy.
 
 ## Structure
@@ -125,6 +127,6 @@ Each step one task arrives. The agent sees the queue lengths, the class of the t
 
 ## Authors
 
-1. Shilpa Golla
-2. Tharun Kumar Korine Palli
+1. Tharun Kumar Korine Palli
+2. Shilpa Golla
 3. Urmila Bandaru
